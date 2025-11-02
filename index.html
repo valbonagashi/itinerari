@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Itinéraire de Jean Valjean</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
+    <style>
+        #map {
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="map"></div>
+
+    <script>
+        // Initialisation de la carte
+        var map = L.map('map').setView([46.603354, 1.888334], 6); // Coordonnées centrales pour la France
+
+        // Ajouter une couche de tuiles OpenStreetMap
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Lieux et descriptions
+        var places = [
+            {name: 'Faverolles (Brie)', coords: [48.866667, 2.833333], description: "Enfance et jeunesse de Jean Valjean."},
+            {name: 'Toulon', coords: [43.125, 5.930556], description: "Prison où Valjean a été emprisonné."},
+            {name: 'Digne', coords: [44.092, 6.231], description: "Rencontre transformative avec l'évêque Myriel."},
+            {name: 'Montreuil-sur-Mer', coords: [50.4632, 1.764], description: "Ville où Valjean devient maire et industriel."},
+            {name: 'Paris', coords: [48.8566, 2.3522], description: "Fuite, rébellion et vie avec Cosette."},
+            {name: 'Montfermeil', coords: [48.898, 2.582], description: "Lieu où Valjean sauve Cosette des Thénardier."},
+            {name: 'Arras', coords: [50.291, 2.777], description: "Mention symbolique liée à Vidocq."}
+        ];
+
+        // Ajout des marqueurs
+        places.forEach(function(place) {
+            var marker = L.marker(place.coords).addTo(map);
+            marker.bindPopup("<b>" + place.name + "</b><br>" + place.description);
+        });
+
+        // Tracés des itinéraires
+        var itinerary = [
+            [48.866667, 2.833333], // Faverolles
+            [43.125, 5.930556],   // Toulon
+            [44.092, 6.231],      // Digne
+            [50.4632, 1.764],     // Montreuil-sur-Mer
+            [48.8566, 2.3522],    // Paris
+            [48.898, 2.582],      // Montfermeil
+            [48.8566, 2.3522]     // Retour à Paris
+        ];
+
+        var polyline = L.polyline(itinerary, {color: 'blue'}).addTo(map);
+        map.fitBounds(polyline.getBounds());
+    </script>
+</body>
+</html>
